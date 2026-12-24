@@ -19,8 +19,6 @@ just happen to compose well.
   BYOK, zero telemetry.
 - **[mcp-video](https://github.com/studiomeyer-io/mcp-video)** — Cinema-grade
   video production MCP server. ffmpeg + Playwright, 8 consolidated tools.
-- **[mcp-crew](https://github.com/studiomeyer-io/mcp-crew)** — Agent personas
-  for Claude. 8 built-in personas plus user-defined ones.
 - **[agent-fleet](https://github.com/studiomeyer-io/agent-fleet)** — Multi-agent
   orchestration for Claude Code CLI. 7 agents, MCP tool integration.
 - **[ai-shield](https://github.com/studiomeyer-io/ai-shield)** — LLM security
