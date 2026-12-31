@@ -22,6 +22,22 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm test
+      - name: Start the installed demo server the way npm links it
+        # Up to 0.2.0 every check ran dist/server.js directly, and nobody noticed
+        # that the installed command exited without doing anything.
+        run: |
+          set -euo pipefail
+          packages=$(mktemp -d)
+          npm pack --silent --workspace=packages/lib --workspace=packages/demo-server --pack-destination "$packages"
+          cd "$(mktemp -d)"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund "$packages"/*.tgz
+          init='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}'
+          answer=$(echo "$init" | node_modules/.bin/mcp-attest-demo)
+          case "$answer" in
+            *'"serverInfo"'*) echo "mcp-attest-demo answers" ;;
+            *) echo "mcp-attest-demo gave no answer"; exit 1 ;;
+          esac
 
   publish-dry-run:
     runs-on: ubuntu-latest

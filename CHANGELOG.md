@@ -5,6 +5,11 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- `npx mcp-attest-demo` starts the demo server. It exited without output whenever it was started through the link npm creates, which is how `npx`, a global install and MCP clients start it.
+- Importing `mcp-attest-demo` from a program that is itself called `server.js` no longer starts the demo server.
+
 ### Dependency maintenance
 
 - Refresh the lockfile within existing manifest ranges, removing a stale nested library/Zod3 copy. Existing workspace manifests already use Zod4.6.7.

@@ -21,6 +21,7 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
+import { isMainModule } from "./is-main.js";
 import { ALL_TOOLS, type ToolDefinition, type ToolOutput } from "./tools/index.js";
 
 function readPackageVersion(): string {
@@ -98,11 +99,7 @@ export async function startStdioServer(): Promise<void> {
   await server.connect(transport);
 }
 
-const isMainModule =
-  import.meta.url === `file://${process.argv[1]}` ||
-  process.argv[1]?.endsWith("server.js") === true;
-
-if (isMainModule) {
+if (isMainModule(import.meta.url)) {
   const shutdown = (): void => {
     process.exit(0);
   };
