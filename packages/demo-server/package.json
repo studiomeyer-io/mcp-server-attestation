@@ -1,6 +1,6 @@
 {
   "name": "mcp-attest-demo",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "mcpName": "io.studiomeyer/server-attestation",
   "description": "Reference MCP server demonstrating mcp-server-attestation library — 5 tools for keygen, sign, verify, template-generation, and spawn-inspection. stdio transport, MCP spec 2025-06-18.",
   "type": "module",
@@ -45,7 +45,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
-    "mcp-server-attestation": "0.2.0",
+    "mcp-server-attestation": "0.2.1",
     "zod": "^4.6.7"
   },
   "mcp": {

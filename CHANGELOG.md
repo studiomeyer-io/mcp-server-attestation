@@ -3,7 +3,7 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.1] - 2027-01-01
 
 ### Fixed
 
@@ -102,5 +102,6 @@ Initial release.
 - Per-entry validation of trust-file contents with `Object.create(null)`
   containers.
 
+[0.2.1]: https://github.com/studiomeyer-io/mcp-server-attestation/releases/tag/v0.2.1
 [0.2.0]: https://github.com/studiomeyer-io/mcp-server-attestation/releases/tag/v0.2.0
 [0.1.0]: https://github.com/studiomeyer-io/mcp-server-attestation/releases/tag/v0.1.0
