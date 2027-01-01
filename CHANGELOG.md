@@ -3,7 +3,12 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.1] - 2027-01-01
+
+### Fixed
+
+- `npx mcp-attest-demo` starts the demo server. It exited without output whenever it was started through the link npm creates, which is how `npx`, a global install and MCP clients start it.
+- Importing `mcp-attest-demo` from a program that is itself called `server.js` no longer starts the demo server.
 
 ### Dependency maintenance
 
@@ -97,5 +102,6 @@ Initial release.
 - Per-entry validation of trust-file contents with `Object.create(null)`
   containers.
 
+[0.2.1]: https://github.com/studiomeyer-io/mcp-server-attestation/releases/tag/v0.2.1
 [0.2.0]: https://github.com/studiomeyer-io/mcp-server-attestation/releases/tag/v0.2.0
 [0.1.0]: https://github.com/studiomeyer-io/mcp-server-attestation/releases/tag/v0.1.0
